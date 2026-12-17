@@ -105,6 +105,7 @@ resource "proxmox_virtual_environment_vm" "microk8s" {
     datastore_id = "nvme-thin"
 
     dns {
+      domain = ""
       servers = ["1.1.1.1", "8.8.8.8"]
     }
 
