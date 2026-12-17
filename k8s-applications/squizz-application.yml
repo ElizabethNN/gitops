@@ -1,0 +1,30 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: squizz
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/ElizabethNN/gitops.git
+    targetRevision: master
+    path: k8s-applications/squizz
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: squizz
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+  ignoreDifferences:
+    - group: ""
+      kind: Secret
+      name: squizz-secret
+      jqPathExpressions:
+        - .data
+        - .stringData

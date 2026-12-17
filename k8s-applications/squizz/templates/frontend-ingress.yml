@@ -1,0 +1,25 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: squizz-ingress
+  namespace: {{ .Release.Namespace }}
+spec:
+  ingressClassName: public
+  rules:
+  - host: {{ .Values.squizz.hostname }}
+    http:
+      paths:
+      - pathType: Prefix
+        path: "/api"
+        backend:
+          service:
+            name: backend-service
+            port:
+              name: http
+      - pathType: Prefix
+        path: "/"
+        backend:
+          service:
+            name: frontend-service
+            port:
+              name: http

@@ -1,0 +1,6 @@
+dependencies:
+- name: postgres
+  repository: oci://ghcr.io/cloudpirates-io/helm-charts
+  version: 0.24.1
+digest: sha256:ed4dbf0faaccdd76ae92cfb1c571ed12ef2ed2fbd1629c780f44c5d3ce923638
+generated: "2026-12-17T11:54:44.9936852+03:00"

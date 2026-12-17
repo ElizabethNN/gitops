@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: backend-config
+  namespace: {{ .Release.Namespace }}
+data:
+  PORT: "{{ .Values.squizz.backend.port }}"
+  NODE_ENV: "production"
+  JWT_EXPIRES_IN: "{{ .Values.squizz.backend.jwt_expiration }}"
