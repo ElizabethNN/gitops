@@ -1,8 +1,7 @@
 {
   "auths": {
     "nexus.kitara.space": {
-      "auth": "",
-      "email": "anonymous"
+      "auth": "YW5vbnltb3VzOmFub255bW91cw=="
     }
   }
 }
